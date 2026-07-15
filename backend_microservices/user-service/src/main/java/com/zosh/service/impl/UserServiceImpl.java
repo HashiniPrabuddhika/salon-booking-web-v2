@@ -39,12 +39,17 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public User getUserFromJwtToken(String jwt) throws Exception {
 		KeycloakUserinfo userinfo = keycloakUserService.fetchUserProfileByJwt(jwt);
-        return userRepository.findByEmail(userinfo.getEmail());
+		User user = userRepository.findByEmail(userinfo.getEmail());
+		if (user == null) {
+			throw new UserException("User not found with email: " + userinfo.getEmail());
+		}
+		return user;
 	}
 
 	@Override
 	public User getUserById(Long id) throws UserException {
-		return userRepository.findById(id).orElse(null);
+		return userRepository.findById(id)
+				.orElseThrow(() -> new UserException("User not found with id: " + id));
 	}
 
 	@Override
