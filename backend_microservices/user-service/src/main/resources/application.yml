@@ -6,7 +6,7 @@ spring:
     name: user
 
   datasource:
-    url: "jdbc:mysql://localhost:3306/salon_userdb?createDatabaseIfNotExist=true"
+    url: "jdbc:mysql://localhost:3301/salon_userdb?createDatabaseIfNotExist=true"
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
     password: root

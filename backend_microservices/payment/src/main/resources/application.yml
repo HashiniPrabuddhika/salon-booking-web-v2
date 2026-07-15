@@ -6,10 +6,10 @@ spring:
     name: payment
 
   datasource:
-    url: "jdbc:mysql://localhost:3306/salon_paymentdb?createDatabaseIfNotExist=true"
+    url: "jdbc:mysql://localhost:3307/salon_paymentdb?createDatabaseIfNotExist=true"
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
-    password: ${DB_PASSWORD}
+    password: root
   jpa:
     hibernate:
       ddl-auto: update
@@ -67,12 +67,12 @@ endpoints:
 
 razorpay:
   api:
-    key: ${RAZORPAY_KEY}
-    secret: ${RAZORPAY_SECRET}
+    key: rzp_test_placeholder
+    secret: rzp_test_placeholder
 
 stripe:
   api:
-    key: ${STRIPE_SECRET_KEY}
+    key: sk_test_placeholder
 
 
 eureka:

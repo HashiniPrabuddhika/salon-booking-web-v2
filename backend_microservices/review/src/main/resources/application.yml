@@ -6,10 +6,10 @@ spring:
     name: review
 
   datasource:
-    url: "jdbc:mysql://localhost:3306/salon_reviewdb?createDatabaseIfNotExist=true"
+    url: "jdbc:mysql://localhost:3308/salon_reviewdb?createDatabaseIfNotExist=true"
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
-    password: $7090Ashok
+    password: root
   jpa:
     hibernate:
       ddl-auto: update

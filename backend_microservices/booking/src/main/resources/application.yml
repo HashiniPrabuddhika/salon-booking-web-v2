@@ -6,10 +6,10 @@ spring:
     name: booking
 
   datasource:
-    url: "jdbc:mysql://localhost:3306/salon_bookingdb?createDatabaseIfNotExist=true"
+    url: "jdbc:mysql://localhost:3303/salon_bookingdb?createDatabaseIfNotExist=true"
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
-    password: ${DB_PASSWORD}
+    password: root
   jpa:
     hibernate:
       ddl-auto: update
