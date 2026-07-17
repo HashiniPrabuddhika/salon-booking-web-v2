@@ -49,7 +49,7 @@ public class ReviewServiceImpl implements ReviewService {
         Review review=reviewRepository.findById(reviewId)
                 .orElseThrow(()-> new Exception("Review Not found"));
 
-        if(review.getUserId()!=userId){
+        if(!review.getUserId().equals(userId)){
             throw new AuthenticationException("You do not have permission to delete this review");
         }
 
@@ -63,7 +63,7 @@ public class ReviewServiceImpl implements ReviewService {
             AuthenticationException {
         Review review=reviewRepository.findById(reviewId)
                 .orElseThrow(()-> new Exception("Review Not found"));
-        if(review.getUserId()!=userId){
+        if(!review.getUserId().equals(userId)){
             throw new AuthenticationException("You do not have permission to delete this review");
         }
         reviewRepository.delete(review);

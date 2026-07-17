@@ -6,11 +6,16 @@ import lombok.Data;
 import org.springframework.data.annotation.CreatedDate;
 
 import java.time.LocalDateTime;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Max;
 
 @Data
 @Entity
+@Table(indexes = {
+        @Index(columnList = "salonId"),
+        @Index(columnList = "userId")
+})
 public class Review {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -19,6 +24,8 @@ public class Review {
     private String reviewText;
 
     @Column(nullable = false)
+    @Min(1)
+    @Max(5)
     private double rating;
 
     @Column(nullable = false)

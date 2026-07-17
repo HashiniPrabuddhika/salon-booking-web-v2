@@ -14,6 +14,7 @@ import com.zosh.payload.response.ApiResponse;
 import com.zosh.service.ReviewService;
 import com.zosh.service.clients.SalonFeignClient;
 import com.zosh.service.clients.UserFeignClient;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -53,10 +54,9 @@ public class ReviewController {
 
     @PostMapping("/salon/{salonId}")
     public ResponseEntity<ReviewDTO> writeReview(
-            @RequestBody CreateReviewRequest req,
+            @Valid @RequestBody CreateReviewRequest req,
             @PathVariable Long salonId,
             @RequestHeader("Authorization") String jwt) throws Exception {
-
         UserDTO user = userService.getUserFromJwtToken(jwt).getBody();
         SalonDTO product = salonService.getSalonById(salonId).getBody();
 

@@ -40,7 +40,6 @@ public class GlobalExceptionHandler {
 		ExceptionResponse response = new ExceptionResponse(
 				ex.getMessage(),
 				req.getDescription(false), LocalDateTime.now());
-		return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-	}
+		return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);}
 
 }
