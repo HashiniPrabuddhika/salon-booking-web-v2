@@ -28,7 +28,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class KeycloakUserService {
 
-    private static final String KEYCLOAK_BASE_URL="http://localhost:8080";
+    private static final String KEYCLOAK_BASE_URL="http://localhost:7080";
 
     private static final String KEYCLOAK_ADMIN_API = KEYCLOAK_BASE_URL+"/admin/realms/master/users";
 
